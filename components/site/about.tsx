@@ -1,9 +1,13 @@
 "use client";
 
+import { DownloadSimple, WhatsappLogo } from "@phosphor-icons/react";
 import Image from "next/image";
+import { Eyebrow } from "@/components/site/eyebrow";
 import { useT } from "@/components/providers";
 import { useAsset } from "@/components/assets";
 import { Reveal } from "@/components/site/reveal";
+import { Button } from "@/components/ui/button";
+import { links } from "@/lib/content";
 
 export function About() {
   const t = useT();
@@ -35,9 +39,10 @@ export function About() {
         </Reveal>
 
         <div className="md:col-span-7">
+          <Eyebrow n="06">{t.about.eyebrow}</Eyebrow>
           <h2
             id="about-title"
-            className="text-balance font-display text-3xl font-bold tracking-tight md:text-5xl"
+            className="mt-3 text-balance font-display text-3xl font-bold tracking-tight md:text-5xl"
           >
             {t.about.title}
           </h2>
@@ -47,14 +52,20 @@ export function About() {
             ))}
           </div>
 
-          <dl className="mt-10 grid gap-px overflow-hidden rounded-surface border border-line bg-line sm:grid-cols-2">
-            {t.about.facts.map((f) => (
-              <div key={f.label} className="bg-raised p-6">
-                <dt className="font-display text-xl font-bold">{f.label}</dt>
-                <dd className="mt-2 leading-relaxed text-muted">{f.text}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button asChild size="md">
+              <a href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+                <WhatsappLogo size={18} aria-hidden="true" />
+                {t.about.whatsapp}
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="md">
+              <a href={links.resume} target="_blank" rel="noopener noreferrer">
+                <DownloadSimple size={18} aria-hidden="true" />
+                {t.about.resume}
+              </a>
+            </Button>
+          </div>
         </div>
       </div>
     </section>

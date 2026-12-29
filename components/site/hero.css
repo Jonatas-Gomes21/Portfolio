@@ -1,0 +1,90 @@
+/* Ajustes do hero Elias ao portfólio: cores e fontes do tema, nome "Jonatas Gomes" nome centralizado com a apresentação embaixo, sem retrato.
+   O prefixo .elias-pz dá especificidade sobre o CSS embutido no componente. */
+.elias-pz,
+.elias-pz .ea-hero {
+  --color-ea-page: var(--bg);
+  --color-ea-accent: var(--accent);
+  --color-ea-ink: var(--ink);
+  --color-ea-muted: var(--ink-muted);
+  --font-ea-display: var(--font-display), system-ui, sans-serif;
+  --font-ea-sans: var(--font-body), system-ui, sans-serif;
+}
+.elias-pz.bg-ea-page,
+.elias-pz .ea-hero { background: transparent; }
+.elias-pz .ea-splash { --color-ea-ink: var(--bg-sunken); --color-ea-page: var(--ink); }
+
+/* A abertura trava a rolagem; reservar o espaço da barra evita que os pins do GSAP meçam 15px a mais. */
+html { scrollbar-gutter: stable; }
+
+/* Só o nome e a apresentação: o restante do componente fica oculto. */
+.elias-pz .ea-figure::after,
+.elias-pz .ea-layer-portrait,
+.elias-pz .ea-socials { display: none; }
+
+.elias-pz .ea-hero { display: flex; flex-direction: column; justify-content: center; }
+.elias-pz .ea-stage { min-height: 0; padding-block: 160px 48px; }
+.elias-pz .ea-canvas { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "figure" "intro"; row-gap: 40px; }
+.elias-pz .ea-figure { display: block; position: relative; container-type: inline-size; }
+.elias-pz .ea-layer-name.ea-layer-base { display: block; position: relative; }
+
+/* Nome em uma linha só, no centro. A máscara foi calibrada para a Inter; na fonte do site ela achatava as letras. */
+.elias-pz .ea-name { position: relative; display: flex; flex-direction: row; justify-content: center; align-items: baseline; column-gap: 2.8cqw; line-height: 1; --ea-mask-top: -0.08em; --ea-mask-bottom: -0.08em; }
+.elias-pz .ea-name-first,
+.elias-pz .ea-name-last { position: static; margin: 0; align-self: auto; font-size: 11.6cqw; line-height: 1; white-space: nowrap; }
+
+.elias-pz .ea-intro { text-align: center; }
+.elias-pz .ea-intro-rule { display: none; }
+.elias-pz .ea-intro-roles { justify-content: center; margin-bottom: 12px; }
+.elias-pz .ea-intro-headline { font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 12px; text-wrap: balance; }
+.elias-pz .ea-intro-description { max-width: 46ch; margin-inline: auto; }
+.elias-pz .ea-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+.elias-pz .ea-cta { border-color: color-mix(in srgb, var(--color-ea-ink) 40%, transparent); }
+.elias-pz .ea-actions .ea-cta:first-child { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.elias-pz .ea-actions .ea-cta:first-child .ea-cta-mark { background: var(--on-accent); color: var(--accent); }
+@media (hover: hover) {
+  .elias-pz .ea-actions .ea-cta:first-child:hover { border-color: var(--ink); color: var(--bg); }
+}
+
+/* Desktop: apresentação em uma faixa horizontal sob o nome (frase | descrição | botões). */
+@media (min-width: 1024px) {
+  .elias-pz .ea-hero { min-height: 100svh; }
+  .elias-pz .ea-canvas {
+    --ea-u: 1px;
+    position: static;
+    container-type: normal;
+    width: min(100%, 1180px);
+    margin-inline: auto;
+    row-gap: 16px;
+  }
+  .elias-pz .ea-intro {
+    position: static;
+    width: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+    grid-template-areas: "roles roles roles" "headline description actions";
+    align-items: center;
+    column-gap: 40px;
+    text-align: left;
+  }
+  .elias-pz .ea-intro-roles { grid-area: roles; margin-bottom: 14px; }
+  .elias-pz .ea-intro-headline { grid-area: headline; margin: 0; }
+  .elias-pz .ea-intro-description { grid-area: description; max-width: none; margin: 0; }
+  .elias-pz .ea-actions { grid-area: actions; margin: 0; }
+  /* Camada do holofote: cobre só o nome, nas mesmas medidas da camada base. */
+  .elias-pz .ea-layer-name.ea-layer-ink { display: block; position: absolute; inset: 0; }
+}
+
+/* Apresentação toda centralizada, um item abaixo do outro. */
+@media (min-width: 1024px) {
+  .elias-pz .ea-intro { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .elias-pz .ea-intro-roles { margin-bottom: 14px; }
+  .elias-pz .ea-intro-headline { margin-bottom: 12px; }
+  .elias-pz .ea-intro-description { max-width: 56ch; }
+  .elias-pz .ea-actions { margin-top: 24px; }
+}
+
+/* Barra de status no alto do hero, logo abaixo da navegação. */
+.hero-status { position: absolute; z-index: 10; top: 96px; left: 50%; translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100% - 32px); border: 1px solid var(--line); border-radius: var(--radius-surface); font-family: var(--font-mono), monospace; font-size: 12px; color: var(--ink-muted); }
+.hero-status li { padding: 6px 14px; }
+.hero-status li + li { border-left: 1px solid var(--line); }
+.hero-status li:last-child { color: var(--ink); }

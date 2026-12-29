@@ -18,7 +18,7 @@
   --panel: rgb(19 21 24 / 0.86);
   --radius-surface: 16px;
   --radius-control: 9999px;
-  /* Faixas de seção: no escuro são translúcidas para o fundo global (degradê + estrelas) aparecer. */
+  /* Faixas de seção: translúcidas para o fundo global (grade e brilho) aparecer. */
   --band: transparent;
   --band-raised: rgb(255 255 255 / 0.028);
   --band-sunken: rgb(0 0 0 / 0.3);
@@ -34,9 +34,9 @@
   --ink-muted: #55534e;
   --panel: rgb(245 243 238 / 0.88);
   --accent: #0e8aa6;
-  --band: var(--bg);
-  --band-raised: var(--bg-raised);
-  --band-sunken: var(--bg-sunken);
+  --band: transparent;
+  --band-raised: rgb(23 24 26 / 0.035);
+  --band-sunken: rgb(255 255 255 / 0.55);
   color-scheme: light;
 }
 
@@ -63,6 +63,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 110px;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -117,13 +118,30 @@ body {
   .caret { animation: none; }
 }
 
-/* Fundo global (o mesmo do hero): base quase preta, brilho azul leve no pé da tela e estrelas.
-   Fixo atrás de tudo; só no tema escuro (no claro as faixas voltam a ser sólidas). */
+/* Fundo global: grade fina, mais visível no centro, e um brilho no cursor que acende as linhas por perto. Fixo atrás de tudo. */
 .site-bg {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(25, 127, 255, 0) 38%, rgba(25, 127, 255, .042) 54%, rgba(25, 127, 255, .052) 68%, rgba(25, 127, 255, .03) 100%),
-    #020204;
+  --mx: 50vw; --my: 35vh;
+  --grid-line: rgb(255 255 255 / 0.055);
+  --glow: 9%;
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: var(--bg);
 }
-[data-theme="light"] .site-bg { display: none; }
-.site-stars { position: absolute; left: 0; top: 0; width: 1px; height: 1px; border-radius: 50%; background: #fff; }
+[data-theme="light"] .site-bg { --grid-line: rgb(23 24 26 / 0.075); --glow: 12%; }
+.site-grid,
+.site-glow { position: absolute; inset: 0; }
+.site-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 20%, transparent 100%);
+}
+.site-grid-lit {
+  --grid-line: color-mix(in srgb, var(--accent) 55%, transparent);
+  mask-image: radial-gradient(circle 220px at var(--mx) var(--my), #000, transparent);
+}
+[data-theme="light"] .site-grid-lit { --grid-line: color-mix(in srgb, var(--accent) 55%, transparent); }
+.site-glow {
+  background: radial-gradient(circle 420px at var(--mx) var(--my), color-mix(in srgb, var(--accent) var(--glow), transparent), transparent);
+}
+

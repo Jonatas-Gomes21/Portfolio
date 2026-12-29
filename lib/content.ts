@@ -13,7 +13,7 @@ export const links = {
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-type Slide = { file: string; alt: string; label: string };
+export type Slide = { file: string; alt: string; label: string };
 
 export type Project = {
   id: string;
@@ -51,11 +51,24 @@ type Dict = {
     typed: string;
     title: string;
     sub: string;
+    status: string[];
     secondary: string;
     photoAlt: string;
+    roles: string[];
+    bookLabel: string;
+    bookOpen: string;
+    bookClose: string;
+    click: string;
+    letter: { eyebrow: string; greeting: string; stamp: string; postmark: string; sealing: string; counter: string };
   };
   tech: { label: string };
-  projects: { eyebrow: string; title: string; items: Project[]; demo: string };
+  projects: {
+    eyebrow: string;
+    title: string;
+    items: Project[];
+    demo: string;
+    zoom: { open: string; prev: string; next: string; close: string };
+  };
   stack: {
     eyebrow: string;
     title: string;
@@ -77,29 +90,26 @@ type Dict = {
   services: {
     eyebrow: string;
     title: string;
-    items: { title: string; text: string; list: string[] }[];
+    exampleLabel: string;
+    items: { title: string; text: string; list: string[]; example?: string }[];
   };
   process: {
     eyebrow: string;
     title: string;
     steps: { verb: string; text: string }[];
   };
-  timeline: {
+  clients: {
     eyebrow: string;
     title: string;
-    items: {
-      kind: string;
-      period: string;
-      title: string;
-      place: string;
-      detail: string;
-    }[];
+    visit: string;
+    items: { name: string; logo: string; darkLogo?: boolean; color: string; ink: string; kind?: string; about?: string; href?: string }[];
   };
   about: {
     eyebrow: string;
     title: string;
     paragraphs: string[];
-    facts: { label: string; text: string }[];
+    resume: string;
+    whatsapp: string;
     photoAlt: string;
     photoMissing: string;
   };
@@ -135,7 +145,7 @@ export const dict: Record<Lang, Dict> = {
       label: "Navegação principal",
       home: "Início",
       projects: "Projetos",
-      path: "Trajetória",
+      path: "Clientes",
       contact: "Contato",
       langLabel: "Idioma",
       themeLabel: "Alternar tema claro e escuro",
@@ -145,9 +155,23 @@ export const dict: Record<Lang, Dict> = {
     },
     cta: "Falar comigo",
     hero: {
+      roles: ["Desenvolvedor", "Full stack"],
+      bookLabel: "Projeto",
+      bookOpen: "Abrir",
+      bookClose: "Fechar e ver o próximo projeto:",
+      click: "Abrir",
+      letter: {
+        eyebrow: "Como eu trabalho",
+        greeting: "No seu projeto,",
+        stamp: "Enviar",
+        postmark: "Entrega",
+        sealing: "Pronto para entrega",
+        counter: "Etapa",
+      },
       typed: "Jonatas Gomes, desenvolvedor full stack",
       title: "Sites e sistemas web para negócios e times.",
-      sub: "Full stack com React, Node.js e PostgreSQL. Estudante de Sistemas de Informação, em Lauro de Freitas, Bahia.",
+      sub: "Um site que apresenta bem o seu negócio ou um sistema que tira o trabalho manual da sua equipe. Feito com React, Node.js e PostgreSQL.",
+      status: ["Lauro de Freitas / Remoto", "Sites e sistemas", "Aberto a projetos"],
       secondary: "Ver projetos",
       photoAlt:
         "Jonatas Gomes sorrindo, de camiseta bege, com as mãos unidas à frente",
@@ -155,6 +179,7 @@ export const dict: Record<Lang, Dict> = {
     tech: { label: "Tecnologias que uso" },
     projects: {
       eyebrow: "Projetos em destaque",
+      zoom: { open: "Ampliar", prev: "Tela anterior", next: "Próxima tela", close: "Fechar" },
       title: "Dois projetos com demonstração online.",
       demo: "Ver demonstração",
       items: [
@@ -247,8 +272,8 @@ export const dict: Record<Lang, Dict> = {
     },
     stack: {
       eyebrow: "Stack",
-      title: "Do banco de dados à interface, no mesmo idioma.",
-      note: "Next.js entra quando o projeto depende de SEO.",
+      title: "Cuido do projeto inteiro: tela, API e banco de dados.",
+      note: "TypeScript na tela e no servidor, para o projeto ser mais fácil de manter.",
       frontend: "Frontend",
       backend: "Backend",
       center: "Seu projeto",
@@ -259,7 +284,7 @@ export const dict: Record<Lang, Dict> = {
         "O lugar onde os dados ficam guardados com segurança: cadastros, pedidos, agendamentos.",
       ],
       seoNote: "Next.js para projetos com foco em SEO",
-      hint: "Passe o mouse ou toque numa tecnologia para ver onde ela entra no projeto, ou numa camada para entender o que ela é.",
+      hint: "Passe o mouse numa tecnologia para ver onde ela entra.",
       layerLabel: "Camada",
       techs: {
         TypeScript: "JavaScript com tipos: menos bugs e código mais fácil de manter.",
@@ -277,22 +302,24 @@ export const dict: Record<Lang, Dict> = {
     },
     services: {
       eyebrow: "O que eu faço",
-      title: "Do site ao sistema, passando pela API.",
+      title: "O que posso construir para você.",
+      exampleLabel: "Exemplo",
       items: [
         {
           title: "Sites",
-          text: "Landing pages e sites institucionais que carregam rápido, funcionam bem no celular e aparecem nas buscas. É o que mais combina com pequenos negócios.",
-          list: ["Mobile first", "SEO e semântica", "Animações com propósito"],
+          text: "Para o seu negócio ser encontrado no Google e receber contatos pelo celular.",
+          list: ["Funciona no celular", "Aparece no Google", "Animações com propósito"],
+          example: "fl23",
         },
         {
           title: "Sistemas web",
-          text: "Interfaces em React ligadas a regras de negócio e a dados no PostgreSQL.",
-          list: ["React", "TypeScript", "shadcn/ui", "PostgreSQL"],
+          text: "Para trocar planilhas e tarefas manuais por um painel onde sua equipe cadastra e acompanha tudo.",
+          list: ["Painel de administração", "Login de usuários", "Banco de dados"],
         },
         {
-          title: "APIs",
-          text: "Back ends em Node.js com Fastify ou Express e Prisma, prontos para integrar com o seu front.",
-          list: ["Fastify", "Express", "Prisma"],
+          title: "Integrações",
+          text: "Para ligar seu site ou sistema a outros serviços, como o WhatsApp.",
+          list: ["Agendamento por WhatsApp", "Conexão com outros sistemas"],
         },
       ],
     },
@@ -322,50 +349,25 @@ export const dict: Record<Lang, Dict> = {
         },
       ],
     },
-    timeline: {
-      eyebrow: "Trajetória",
-      title: "Experiência e formação.",
+    clients: {
+      eyebrow: "Clientes",
+      title: "Marcas que confiaram no meu trabalho.",
+      visit: "Visitar site",
       items: [
-        {
-          kind: "Experiência",
-          period: "Jan a jun de 2024",
-          title: "Desenvolvedor Frontend",
-          place: "Unidev",
-          detail: "React e Vue.js, em time que trabalhava com Scrum.",
-        },
-        {
-          kind: "Curso",
-          period: "2026",
-          title: "Desenvolvedor Fullstack",
-          place: "Sujeito Programador",
-          detail: "Formação focada em desenvolvimento full stack.",
-        },
-        {
-          kind: "Formação",
-          period: "Conclusão prevista em 2028",
-          title: "Bacharelado em Sistemas de Informação",
-          place: "UNIFACS",
-          detail: "Em andamento.",
-        },
+        { name: "FL23 Barbearia", color: "#d18f2e", ink: "#17130c", logo: "fl23.avif", darkLogo: true, kind: "Site", about: "Preço na tela e horário marcado pelo WhatsApp.", href: "https://www.fl23.studio" },
+        { name: "Amigo Pet", color: "#3d5016", ink: "#ffffff", logo: "amigo-pet.webp", kind: "Landing page", about: "Cuidado e natureza para um negócio pet.", href: "https://amigo-petshop.vercel.app" },
+        { name: "Bahia Agrotec", color: "#0b4a86", ink: "#ffffff", logo: "bahia-agrotec.avif", kind: "Landing page", about: "Presença online para uma consultoria agronômica." },
       ],
     },
     about: {
       eyebrow: "Sobre mim",
-      title: "Quem está por trás do código.",
+      title: "Um pouco sobre mim.",
       paragraphs: [
-        "Sou o Jonatas, mas quase todo mundo me chama de Jhon. Moro em Lauro de Freitas, na Bahia, estudo Sistemas de Informação na UNIFACS e trabalho como desenvolvedor full stack.",
-        "Procuro meu primeiro estágio e também aceito projetos freelance, inclusive de fora do Brasil.",
+        "Sou o Jonatas, mas pode me chamar de Jhon. Moro em Lauro de Freitas, na Bahia, e atuo no desenvolvimento de sites e sistemas para negócios. Acredito que um bom projeto começa pela compreensão das necessidades e dos desafios de cada cliente, antes mesmo de escrever a primeira linha de código.",
+        "Estou sempre buscando aprender, evoluir e transformar ideias em soluções digitais funcionais e eficientes. Atualmente, estou aberto a oportunidades de estágio e projetos freelance, incluindo parcerias e trabalhos internacionais.",
       ],
-      facts: [
-        {
-          label: "Hardware",
-          text: "Tenho habilidade com hardware, o que me ajuda a entender o que acontece por baixo do código.",
-        },
-        {
-          label: "IA no fluxo",
-          text: "Uso IA no dia a dia para ganhar velocidade, mas reviso tudo que vai para o projeto.",
-        },
-      ],
+      resume: "Baixar currículo",
+      whatsapp: "Falar no WhatsApp",
       photoAlt: "Jonatas Gomes, desenvolvedor full stack",
       photoMissing: "Foto pendente",
     },
@@ -399,7 +401,7 @@ export const dict: Record<Lang, Dict> = {
       label: "Main navigation",
       home: "Home",
       projects: "Projects",
-      path: "Background",
+      path: "Clients",
       contact: "Contact",
       langLabel: "Language",
       themeLabel: "Toggle light and dark theme",
@@ -409,9 +411,23 @@ export const dict: Record<Lang, Dict> = {
     },
     cta: "Talk to me",
     hero: {
+      roles: ["Developer", "Full stack"],
+      bookLabel: "Project",
+      bookOpen: "Open",
+      bookClose: "Close and show the next project:",
+      click: "Open",
+      letter: {
+        eyebrow: "How I work",
+        greeting: "On your project,",
+        stamp: "Send",
+        postmark: "Delivery",
+        sealing: "Ready for delivery",
+        counter: "Step",
+      },
       typed: "Jonatas Gomes, full stack developer",
       title: "Websites and web apps for businesses and teams.",
-      sub: "Full stack with React, Node.js and PostgreSQL. Information Systems student based in Lauro de Freitas, Brazil.",
+      sub: "A website that presents your business well, or a system that takes manual work off your team. Built with React, Node.js and PostgreSQL.",
+      status: ["Lauro de Freitas, Brazil / Remote", "Websites and systems", "Open to projects"],
       secondary: "See projects",
       photoAlt:
         "Jonatas Gomes smiling, in a beige t-shirt, with his hands clasped in front of him",
@@ -419,6 +435,7 @@ export const dict: Record<Lang, Dict> = {
     tech: { label: "Technologies I use" },
     projects: {
       eyebrow: "Featured projects",
+      zoom: { open: "Enlarge", prev: "Previous screen", next: "Next screen", close: "Close" },
       title: "Two projects with live demos.",
       demo: "View demo",
       items: [
@@ -511,8 +528,8 @@ export const dict: Record<Lang, Dict> = {
     },
     stack: {
       eyebrow: "Stack",
-      title: "From the database to the interface, in one language.",
-      note: "Next.js comes in when a project depends on SEO.",
+      title: "I handle the whole project: screen, API and database.",
+      note: "TypeScript on the screen and on the server, so the project is easier to maintain.",
       frontend: "Frontend",
       backend: "Backend",
       center: "Your project",
@@ -523,7 +540,7 @@ export const dict: Record<Lang, Dict> = {
         "Where the data is kept safe: customers, orders, bookings.",
       ],
       seoNote: "Next.js for SEO-driven projects",
-      hint: "Hover or tap a technology to see where it fits in the project, or a layer to see what it is.",
+      hint: "Hover over a technology to see where it fits.",
       layerLabel: "Layer",
       techs: {
         TypeScript: "JavaScript with types: fewer bugs and code that is easier to maintain.",
@@ -541,22 +558,24 @@ export const dict: Record<Lang, Dict> = {
     },
     services: {
       eyebrow: "What I do",
-      title: "From a website to a system, with an API in between.",
+      title: "What I can build for you.",
+      exampleLabel: "Example",
       items: [
         {
           title: "Websites",
-          text: "Landing pages and company sites that load fast, work well on phones and show up in search. This is the best fit for small businesses.",
-          list: ["Mobile first", "SEO and semantics", "Purposeful animation"],
+          text: "So your business gets found on Google and receives enquiries from phones.",
+          list: ["Works on phones", "Shows up on Google", "Purposeful animation"],
+          example: "fl23",
         },
         {
           title: "Web systems",
-          text: "React interfaces wired to business rules and to data in PostgreSQL.",
-          list: ["React", "TypeScript", "shadcn/ui", "PostgreSQL"],
+          text: "To replace spreadsheets and manual chores with a dashboard where your team records and tracks everything.",
+          list: ["Admin dashboard", "User login", "Database"],
         },
         {
-          title: "APIs",
-          text: "Node.js back ends with Fastify or Express and Prisma, ready to plug into your front end.",
-          list: ["Fastify", "Express", "Prisma"],
+          title: "Integrations",
+          text: "To connect your website or system to other services, such as WhatsApp.",
+          list: ["WhatsApp booking", "Links to other systems"],
         },
       ],
     },
@@ -586,50 +605,25 @@ export const dict: Record<Lang, Dict> = {
         },
       ],
     },
-    timeline: {
-      eyebrow: "Background",
-      title: "Experience and education.",
+    clients: {
+      eyebrow: "Clients",
+      title: "Brands that trusted my work.",
+      visit: "Visit website",
       items: [
-        {
-          kind: "Experience",
-          period: "Jan to Jun 2024",
-          title: "Frontend Developer",
-          place: "Unidev",
-          detail: "React and Vue.js, on a team working with Scrum.",
-        },
-        {
-          kind: "Course",
-          period: "2026",
-          title: "Fullstack Developer",
-          place: "Sujeito Programador",
-          detail: "A program focused on full stack development.",
-        },
-        {
-          kind: "Degree",
-          period: "Expected graduation: 2028",
-          title: "B.Sc. in Information Systems",
-          place: "UNIFACS",
-          detail: "In progress.",
-        },
+        { name: "FL23 Barbearia", color: "#d18f2e", ink: "#17130c", logo: "fl23.avif", darkLogo: true, kind: "Website", about: "Prices up front and booking through WhatsApp.", href: "https://www.fl23.studio" },
+        { name: "Amigo Pet", color: "#3d5016", ink: "#ffffff", logo: "amigo-pet.webp", kind: "Landing page", about: "Care and nature for a pet business.", href: "https://amigo-petshop.vercel.app" },
+        { name: "Bahia Agrotec", color: "#0b4a86", ink: "#ffffff", logo: "bahia-agrotec.avif", kind: "Landing page", about: "An online presence for an agronomy consultancy." },
       ],
     },
     about: {
       eyebrow: "About me",
-      title: "The person behind the code.",
+      title: "A little about me.",
       paragraphs: [
-        "I'm Jonatas, though most people call me Jhon. I live in Lauro de Freitas, Bahia, study Information Systems at UNIFACS and work as a full stack developer.",
-        "I'm looking for my first internship and I also take on freelance projects, including from outside Brazil.",
+        "I'm Jonatas, but you can call me Jhon. I live in Lauro de Freitas, Bahia, Brazil, and I develop websites and systems for businesses. I believe a good project starts with understanding each client's needs and challenges, even before writing the first line of code.",
+        "I'm always looking to learn, grow and turn ideas into digital solutions that work well and efficiently. I'm currently open to internship opportunities and freelance projects, including international partnerships and work.",
       ],
-      facts: [
-        {
-          label: "Hardware",
-          text: "I'm skilled with hardware, which helps me understand what happens underneath the code.",
-        },
-        {
-          label: "AI in the workflow",
-          text: "I use AI every day to move faster, but I review everything that goes into a project.",
-        },
-      ],
+      resume: "Download résumé",
+      whatsapp: "Message on WhatsApp",
       photoAlt: "Jonatas Gomes, full stack developer",
       photoMissing: "Photo pending",
     },

@@ -3,6 +3,7 @@
 import { AssetsProvider } from "@/components/assets";
 import { Providers, useT } from "@/components/providers";
 import { About } from "@/components/site/about";
+import { Clients } from "@/components/site/clients";
 import { Contact } from "@/components/site/contact";
 import { Footer } from "@/components/site/footer";
 import { Hero } from "@/components/site/hero";
@@ -12,7 +13,7 @@ import { SiteBackground } from "@/components/site/site-background";
 import { Projects } from "@/components/site/projects";
 import { Services } from "@/components/site/services";
 import { Stack } from "@/components/site/stack";
-import { Timeline } from "@/components/site/timeline";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 
 function SkipLink() {
   const t = useT();
@@ -32,6 +33,7 @@ export function Portfolio({ available }: { available: Record<string, boolean> })
       <Providers>
         <SiteBackground />
         <SkipLink />
+        <ScrollProgress />
         <Nav />
         <main id="conteudo">
           <Hero />
@@ -39,7 +41,7 @@ export function Portfolio({ available }: { available: Record<string, boolean> })
           <Stack />
           <Services />
           <Process />
-          <Timeline />
+          <Clients />
           <About />
           <Contact />
         </main>
