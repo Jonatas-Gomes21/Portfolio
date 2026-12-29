@@ -13,7 +13,7 @@ export const links = {
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-type Slide = { file: string; alt: string; label: string };
+export type Slide = { file: string; alt: string; label: string };
 
 export type Project = {
   id: string;
@@ -51,8 +51,15 @@ type Dict = {
     typed: string;
     title: string;
     sub: string;
+    status: string[];
     secondary: string;
     photoAlt: string;
+    roles: string[];
+    bookLabel: string;
+    bookOpen: string;
+    bookClose: string;
+    click: string;
+    letter: { eyebrow: string; greeting: string; stamp: string; postmark: string; sealing: string; counter: string };
   };
   tech: { label: string };
   projects: { eyebrow: string; title: string; items: Project[]; demo: string };
@@ -145,9 +152,23 @@ export const dict: Record<Lang, Dict> = {
     },
     cta: "Falar comigo",
     hero: {
+      roles: ["Desenvolvedor", "Full stack"],
+      bookLabel: "Projeto",
+      bookOpen: "Abrir",
+      bookClose: "Fechar e ver o próximo projeto:",
+      click: "Abrir",
+      letter: {
+        eyebrow: "Como eu trabalho",
+        greeting: "No seu projeto,",
+        stamp: "Enviar",
+        postmark: "Entrega",
+        sealing: "Pronto para entrega",
+        counter: "Etapa",
+      },
       typed: "Jonatas Gomes, desenvolvedor full stack",
       title: "Sites e sistemas web para negócios e times.",
-      sub: "Full stack com React, Node.js e PostgreSQL. Estudante de Sistemas de Informação, em Lauro de Freitas, Bahia.",
+      sub: "Um site que apresenta bem o seu negócio ou um sistema que tira o trabalho manual da sua equipe. Feito com React, Node.js e PostgreSQL.",
+      status: ["Lauro de Freitas / Remoto", "Sites e sistemas", "Aberto a projetos"],
       secondary: "Ver projetos",
       photoAlt:
         "Jonatas Gomes sorrindo, de camiseta bege, com as mãos unidas à frente",
@@ -409,9 +430,23 @@ export const dict: Record<Lang, Dict> = {
     },
     cta: "Talk to me",
     hero: {
+      roles: ["Developer", "Full stack"],
+      bookLabel: "Project",
+      bookOpen: "Open",
+      bookClose: "Close and show the next project:",
+      click: "Open",
+      letter: {
+        eyebrow: "How I work",
+        greeting: "On your project,",
+        stamp: "Send",
+        postmark: "Delivery",
+        sealing: "Ready for delivery",
+        counter: "Step",
+      },
       typed: "Jonatas Gomes, full stack developer",
       title: "Websites and web apps for businesses and teams.",
-      sub: "Full stack with React, Node.js and PostgreSQL. Information Systems student based in Lauro de Freitas, Brazil.",
+      sub: "A website that presents your business well, or a system that takes manual work off your team. Built with React, Node.js and PostgreSQL.",
+      status: ["Lauro de Freitas, Brazil / Remote", "Websites and systems", "Open to projects"],
       secondary: "See projects",
       photoAlt:
         "Jonatas Gomes smiling, in a beige t-shirt, with his hands clasped in front of him",

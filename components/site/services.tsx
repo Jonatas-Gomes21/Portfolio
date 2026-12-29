@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Minus, Plus } from "@phosphor-icons/react";
+import { Eyebrow } from "@/components/site/eyebrow";
 import { useT } from "@/components/providers";
 import { Reveal } from "@/components/site/reveal";
 import { techs, TechLogo } from "@/components/site/tech-logos";
@@ -129,9 +130,10 @@ export function Services() {
       className="bg-band px-5 py-24 md:px-8 md:py-32"
     >
       <div className="mx-auto max-w-6xl">
+        <Eyebrow n="03">{t.services.eyebrow}</Eyebrow>
         <h2
           id="services-title"
-          className="max-w-[22ch] text-balance font-display text-3xl font-bold tracking-tight md:text-5xl"
+          className="mt-3 max-w-[22ch] text-balance font-display text-3xl font-bold tracking-tight md:text-5xl"
         >
           {t.services.title}
         </h2>

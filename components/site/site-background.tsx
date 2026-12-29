@@ -2,28 +2,29 @@
 
 import { useEffect, useRef } from "react";
 
-/* Estrelas: uma lista gigante de box-shadow num div de 1x1px (Math.random, então só no cliente). */
-function starShadow(count: number, blur: number, aMin: number, aMax: number) {
-  return Array.from({ length: count }, () => {
-    const a = (aMin + Math.random() * (aMax - aMin)).toFixed(2);
-    return `${(Math.random() * 100).toFixed(2)}vw ${(Math.random() * 100).toFixed(2)}vh ${blur}px 0 rgba(255,255,255,${a})`;
-  }).join(",");
-}
-
-/* Fundo global do site (o mesmo do hero). O visual vem de .site-bg em globals.css; some no tema claro. */
+/* Fundo global do site: grade fina e um brilho que acompanha o cursor. O visual vem de .site-bg em globals.css.
+   Sem mouse ou com prefers-reduced-motion, o brilho fica parado no alto, ao centro. */
 export function SiteBackground() {
-  const a = useRef<HTMLDivElement>(null);
-  const b = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (a.current) a.current.style.boxShadow = starShadow(150, 0, 0.05, 0.3);
-    if (b.current) b.current.style.boxShadow = starShadow(18, 1.2, 0.35, 0.7);
+    const el = ref.current;
+    if (!el || !window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+
+    const move = (e: PointerEvent) => {
+      el.style.setProperty("--mx", `${e.clientX}px`);
+      el.style.setProperty("--my", `${e.clientY}px`);
+    };
+
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
   }, []);
 
   return (
-    <div className="site-bg" aria-hidden="true">
-      <div className="site-stars" ref={a} />
-      <div className="site-stars" ref={b} />
+    <div ref={ref} className="site-bg" aria-hidden="true">
+      <div className="site-grid" />
+      <div className="site-glow" />
+      <div className="site-grid site-grid-lit" />
     </div>
   );
 }

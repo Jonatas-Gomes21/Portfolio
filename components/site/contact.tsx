@@ -30,7 +30,7 @@ export function Contact() {
       className="bg-band-raised px-5 py-24 md:px-8 md:py-32"
     >
       <Reveal className="mx-auto max-w-6xl">
-        <Eyebrow>{t.contact.eyebrow}</Eyebrow>
+        <Eyebrow n="07">{t.contact.eyebrow}</Eyebrow>
         <h2
           id="contact-title"
           className="mt-4 max-w-[14ch] text-balance font-display text-5xl font-bold leading-[1.02] tracking-tight md:text-8xl"

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Eyebrow } from "@/components/site/eyebrow";
 import { useT } from "@/components/providers";
 import { useAsset } from "@/components/assets";
 import { Reveal } from "@/components/site/reveal";
@@ -35,9 +36,10 @@ export function About() {
         </Reveal>
 
         <div className="md:col-span-7">
+          <Eyebrow n="06">{t.about.eyebrow}</Eyebrow>
           <h2
             id="about-title"
-            className="text-balance font-display text-3xl font-bold tracking-tight md:text-5xl"
+            className="mt-3 text-balance font-display text-3xl font-bold tracking-tight md:text-5xl"
           >
             {t.about.title}
           </h2>

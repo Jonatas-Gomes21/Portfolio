@@ -1,5 +1,6 @@
 "use client";
 import { createRef, useRef, useState, type Ref } from "react";
+import { Eyebrow } from "@/components/site/eyebrow";
 import { useT } from "@/components/providers";
 import { Reveal } from "@/components/site/reveal";
 import { techs, TechLogo, type Tech } from "@/components/site/tech-logos";
@@ -261,6 +262,7 @@ export function Stack() {
   return (
     <section aria-labelledby="stack-title" className="bg-band-sunken px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
+        <Eyebrow n="02">{t.stack.eyebrow}</Eyebrow>
         <h2
           id="stack-title"
           className="mt-3 max-w-[24ch] text-balance font-display text-3xl font-bold tracking-tight md:text-5xl"
