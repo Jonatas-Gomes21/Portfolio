@@ -6,7 +6,7 @@ import { useLang, useT } from "@/components/providers";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { cn } from "@/lib/utils";
 
-const ids = ["inicio", "projetos", "trajetoria", "contato"] as const;
+const ids = ["inicio", "projetos", "clientes", "contato"] as const;
 
 export function Nav() {
   const t = useT();

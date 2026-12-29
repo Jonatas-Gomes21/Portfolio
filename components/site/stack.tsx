@@ -49,7 +49,7 @@ function TechNode({ tech, side, nodeRef, active, onActive }: NodeProps) {
     <div
       ref={nodeRef}
       className={cn(
-        "z-10 grid size-14 shrink-0 place-items-center rounded-full border bg-raised transition-[border-color,box-shadow]",
+        "z-10 grid size-14 shrink-0 lg:size-12 place-items-center rounded-full border bg-raised transition-[border-color,box-shadow]",
         isActive ? "border-accent shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_22%,transparent)]" : "border-line",
       )}
     >
@@ -139,8 +139,8 @@ function Diagram() {
         className="relative hidden w-full items-start justify-between gap-16 px-4 text-ink lg:flex"
       >
         <div>
-          <h3 className="mb-6 border-b border-line pb-3 text-right font-mono text-sm text-muted">{t.stack.frontend}</h3>
-          <ul className="flex flex-col items-end gap-4">
+          <h3 className="mb-4 border-b border-line pb-2 text-right font-mono text-sm text-muted">{t.stack.frontend}</h3>
+          <ul className="flex flex-col items-end gap-2.5">
             {frontend.map((tech, i) => (
               <TechNode
                 key={tech.name}
@@ -200,8 +200,8 @@ function Diagram() {
         </div>
 
         <div>
-          <h3 className="mb-6 border-b border-line pb-3 font-mono text-sm text-muted">{t.stack.backend}</h3>
-          <ul className="flex flex-col gap-4">
+          <h3 className="mb-4 border-b border-line pb-2 font-mono text-sm text-muted">{t.stack.backend}</h3>
+          <ul className="flex flex-col gap-2.5">
             {backend.map((tech, i) => (
               <TechNode
                 key={tech.name}
@@ -260,20 +260,27 @@ function Group({ title, items }: { title: string; items: Tech[] }) {
 export function Stack() {
   const t = useT();
   return (
-    <section aria-labelledby="stack-title" className="bg-band-sunken px-5 py-24 md:px-8 md:py-32">
+    <section aria-labelledby="stack-title" className="bg-band-sunken px-5 py-24 md:px-8 md:py-32 lg:pb-16 lg:pt-24">
       <div className="mx-auto max-w-6xl">
-        <Eyebrow n="02">{t.stack.eyebrow}</Eyebrow>
-        <h2
-          id="stack-title"
-          className="mt-3 max-w-[24ch] text-balance font-display text-3xl font-bold tracking-tight md:text-5xl"
-        >
-          {t.stack.title}
-        </h2>
-        <p className="mt-4 text-lg text-muted">{t.stack.note}</p>
-        {/* Dica de interação do diagrama (só existe no desktop, onde há hover). */}
-        <p className="mt-3 hidden font-mono text-sm text-muted lg:block">{t.stack.hint}</p>
+        {/* no desktop, título à esquerda e texto à direita: assim o diagrama cabe na mesma tela */}
+        <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-7">
+            <Eyebrow n="02">{t.stack.eyebrow}</Eyebrow>
+            <h2
+              id="stack-title"
+              className="mt-3 max-w-[24ch] text-balance font-display text-3xl font-bold tracking-tight md:text-5xl"
+            >
+              {t.stack.title}
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="mt-4 text-lg text-muted lg:mt-0">{t.stack.note}</p>
+            {/* Dica de interação do diagrama (só existe no desktop, onde há hover). */}
+            <p className="mt-3 hidden font-mono text-sm text-muted lg:block">{t.stack.hint}</p>
+          </div>
+        </div>
 
-        <Reveal className="mt-12">
+        <Reveal className="mt-12 lg:mt-10">
           <Diagram />
           <div className="space-y-8 lg:hidden">
             <Group title={t.stack.frontend} items={frontend} />

@@ -8,7 +8,7 @@ export function Footer() {
   const nav = [
     ["#inicio", t.nav.home],
     ["#projetos", t.nav.projects],
-    ["#trajetoria", t.nav.path],
+    ["#clientes", t.nav.path],
     ["#contato", t.nav.contact],
   ];
   const linkClass = "text-muted transition-colors hover:text-ink";
